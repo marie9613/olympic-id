@@ -1,0 +1,421 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Shared UI component styles
+   All values reference tokens from tokens.css via var()
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Button ──────────────────────────────────────────────────────────────────  */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xs);
+  height: 40px;
+  padding: 0 var(--space-l);
+  border-radius: var(--radius-full);
+  font-family: var(--font-sans);
+  font-size: var(--button-size);
+  line-height: var(--button-line-height);
+  font-weight: var(--button-weight);
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease, background 0.15s ease;
+  white-space: nowrap;
+}
+
+.btn--full {
+  width: 100%;
+}
+
+.btn--primary {
+  background: var(--color-button-primary);
+  color: var(--color-button-on-primary);
+}
+
+.btn--primary:hover:not(:disabled) {
+  opacity: 0.88;
+}
+
+.btn--secondary {
+  background: var(--color-button-secondary);
+  color: var(--color-text-primary);
+}
+
+.btn--secondary:hover:not(:disabled) {
+  opacity: 0.8;
+}
+
+.btn--text {
+  background: none;
+  color: var(--color-primary);
+  padding: 0;
+  height: auto;
+  font-weight: var(--button-weight);
+}
+
+.btn--text:hover {
+  text-decoration: underline;
+}
+
+.btn:disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+@media (max-width: 1023px) {
+  .btn {
+    height: 44px;
+  }
+}
+
+/* ── Input ───────────────────────────────────────────────────────────────────  */
+
+.inputWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  width: 100%;
+}
+
+.inputLabel {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line-height);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.inputField {
+  display: flex;
+  align-items: center;
+  height: 48px;
+  background: var(--color-input-default);
+  border: 1px solid var(--color-input-outline);
+  border-radius: var(--radius-m);
+  padding: 0 var(--space-s);
+  gap: var(--space-xs);
+  transition: border-color 0.15s ease;
+}
+
+.inputField:focus-within {
+  border-color: var(--color-primary);
+  outline: none;
+}
+
+.inputField--error {
+  border-color: var(--color-error);
+}
+
+.inputField--warning {
+  border-color: var(--color-warning);
+}
+
+.inputElement {
+  flex: 1;
+  border: none;
+  background: transparent;
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+  color: var(--color-text-primary);
+  outline: none;
+  min-width: 0;
+}
+
+.inputElement::placeholder {
+  color: var(--color-text-secondary);
+}
+
+.inputIcon {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+  width: 20px;
+  height: 20px;
+}
+
+.inputClear {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-secondary);
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  font-size: 14px;
+}
+
+/* ── Divider ─────────────────────────────────────────────────────────────────  */
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+}
+
+.dividerLine {
+  flex: 1;
+  height: 1px;
+  background: var(--color-divider);
+}
+
+.dividerText {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line-height);
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+}
+
+/* ── Social buttons ──────────────────────────────────────────────────────────  */
+
+.socialRow {
+  display: flex;
+  gap: 6px;
+}
+
+.socialBtn {
+  flex: 1;
+  height: 54px;
+  background: var(--color-button-secondary);
+  border: none;
+  border-radius: var(--radius-m);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.socialBtn:hover {
+  opacity: 0.8;
+}
+
+.socialIcon {
+  width: 20px;
+  height: 20px;
+  display: block;
+}
+
+/* ── Checkbox ────────────────────────────────────────────────────────────────  */
+
+.checkboxWrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-s);
+  cursor: pointer;
+}
+
+.checkboxInput {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  min-width: 16px;
+  background: var(--color-surface);
+  border: 0.667px solid var(--color-input-outline);
+  border-radius: 6px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+  position: relative;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.checkboxInput:checked {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.checkboxInput:checked::after {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: 1.5px;
+  width: 5px;
+  height: 9px;
+  border: 2px solid white;
+  border-top: none;
+  border-left: none;
+  transform: rotate(45deg);
+}
+
+.checkboxLabel {
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line-height);
+  color: var(--color-text-primary);
+}
+
+.checkboxLink {
+  color: var(--color-primary);
+  text-decoration: underline;
+}
+
+/* ── OTP Input ───────────────────────────────────────────────────────────────  */
+
+.otpContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+  align-items: center;
+}
+
+.otpRow {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.otpBox {
+  width: 44px;
+  height: 52px;
+  border: 1px solid var(--color-input-outline);
+  border-radius: var(--radius-s);
+  background: var(--color-input-default);
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-text-primary);
+  text-align: center;
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.otpBox:focus {
+  border-color: var(--color-primary);
+}
+
+.otpBox--error {
+  border-color: var(--color-error);
+}
+
+.otpResend {
+  font-family: var(--font-sans);
+  font-size: var(--footnote-size);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.otpResendLink {
+  color: var(--color-primary);
+  font-weight: var(--button-weight);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+  padding: 0;
+  text-decoration: underline;
+}
+
+/* ── Inline validation ───────────────────────────────────────────────────────  */
+
+.validation {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-xs);
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-s);
+  font-family: var(--font-sans);
+  font-size: var(--footnote-size);
+  line-height: var(--footnote-line-height);
+}
+
+.validation--error {
+  color: var(--color-error);
+  background: none;
+  padding: 0;
+}
+
+.validation--warning {
+  color: var(--color-warning);
+  background: none;
+  padding: 0;
+}
+
+.validation--success {
+  color: var(--color-success);
+  background: rgba(46, 170, 72, 0.08);
+  width: 100%;
+}
+
+.validationIcon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Password strength ───────────────────────────────────────────────────────  */
+
+.strengthList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xxs);
+  padding: var(--space-s);
+  background: var(--color-surface);
+  border-radius: var(--radius-s);
+}
+
+.strengthItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  font-family: var(--font-sans);
+  font-size: var(--caption-size);
+  line-height: var(--caption-line-height);
+}
+
+.strengthItem--met {
+  color: var(--color-success);
+}
+
+.strengthItem--unmet {
+  color: var(--color-text-secondary);
+}
+
+.strengthDot {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Consent box ─────────────────────────────────────────────────────────────  */
+
+.consentBox {
+  border: 1px solid var(--color-input-outline);
+  border-radius: var(--radius-s);
+  padding: var(--space-m) var(--space-s);
+  max-height: 116px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-input-outline) var(--color-surface);
+}
+
+.consentBox::-webkit-scrollbar {
+  width: 4px;
+}
+
+.consentBox::-webkit-scrollbar-track {
+  background: var(--color-input-outline);
+  border-radius: 2px;
+}
+
+.consentBox::-webkit-scrollbar-thumb {
+  background: var(--color-surface);
+  border-radius: 2px;
+}

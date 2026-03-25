@@ -1,0 +1,257 @@
+/* ─────────────────────────────────────────────────────────────────────────────
+   Auth layout — full-screen background + centered card
+   Mobile-first, three breakpoints: 360 / 1024 / 1440
+   ───────────────────────────────────────────────────────────────────────────── */
+
+/* ── Page shell ──────────────────────────────────────────────────────────────  */
+
+.page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Background ──────────────────────────────────────────────────────────────  */
+
+.background {
+  position: fixed;
+  inset: 0;
+  background-image: url('https://images.unsplash.com/photo-1547941126-3d5322b218b0?w=1440&h=960&fit=crop');
+  background-size: cover;
+  background-position: center;
+  z-index: 0;
+}
+
+.backgroundOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.38);
+  z-index: 1;
+}
+
+[data-theme="dark"] .backgroundOverlay {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+/* ── Mobile nav (visible < 1024px) ──────────────────────────────────────────  */
+
+.mobileNav {
+  position: relative;
+  z-index: 100;
+  height: 65px;
+  background: var(--color-background);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--space-m);
+  flex-shrink: 0;
+}
+
+.mobileNavBtn {
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: var(--color-text-primary);
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.mobileNavLogo {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ── Close button (desktop — top-right of viewport) ─────────────────────────  */
+
+.closeBtn {
+  display: none;
+  position: fixed;
+  top: 40px;
+  right: 80px;
+  z-index: 200;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  background: var(--color-on-colour);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: none;
+  cursor: pointer;
+  color: white;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Card (desktop only) ─────────────────────────────────────────────────────  */
+
+.cardWrapper {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Mobile: full-width content below nav */
+.card {
+  background: var(--color-background);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.cardInner {
+  padding: var(--space-l) var(--space-m);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Logo in card ────────────────────────────────────────────────────────────  */
+
+.cardLogo {
+  display: none;
+  margin-bottom: var(--space-l);
+}
+
+/* ── Screen heading ──────────────────────────────────────────────────────────  */
+
+.screenTitle {
+  font-family: var(--font-headline);
+  font-size: var(--title-mobile-size);
+  line-height: var(--title-mobile-line-height);
+  font-weight: var(--title-mobile-weight);
+  color: var(--color-text-primary);
+  text-align: center;
+  margin-bottom: var(--space-l);
+}
+
+.screenSubtitle {
+  font-family: var(--font-sans);
+  font-size: var(--body-size);
+  line-height: var(--body-line-height);
+  color: var(--color-text-secondary);
+  text-align: center;
+  margin-bottom: var(--space-l);
+}
+
+/* ── Form ────────────────────────────────────────────────────────────────────  */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-l);
+  flex: 1;
+}
+
+.formFooter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-xxs);
+  flex-wrap: wrap;
+  font-family: var(--font-sans);
+  font-size: var(--footnote-size);
+  line-height: var(--footnote-line-height);
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+.formFooterLink {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: var(--footnote-size);
+  font-weight: var(--button-weight);
+  color: var(--color-primary);
+  padding: 0;
+}
+
+/* ── Screen transition ───────────────────────────────────────────────────────  */
+
+.screenEnter {
+  animation: screenIn 0.22s ease both;
+}
+
+@keyframes screenIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Step disclosure (Registration step 2) ───────────────────────────────────  */
+
+.stepReveal {
+  animation: stepIn 0.25s ease both;
+}
+
+@keyframes stepIn {
+  from { opacity: 0; max-height: 0; }
+  to   { opacity: 1; max-height: 600px; }
+}
+
+/* ── Tablet (1024px+) ────────────────────────────────────────────────────────  */
+
+@media (min-width: 1024px) {
+  .mobileNav {
+    display: none;
+  }
+
+  .closeBtn {
+    display: flex;
+  }
+
+  .page {
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cardWrapper {
+    flex: none;
+    width: 640px;
+    max-height: 90vh;
+  }
+
+  .card {
+    border-radius: var(--radius-l);
+    box-shadow: var(--shadow-card);
+    flex: none;
+    overflow: hidden;
+  }
+
+  .cardInner {
+    padding: var(--space-xl) var(--space-2xl);
+  }
+
+  .cardLogo {
+    display: flex;
+    justify-content: center;
+  }
+
+  .screenTitle {
+    font-size: var(--title-desktop-size);
+    line-height: var(--title-desktop-line-height);
+    font-weight: var(--title-desktop-weight);
+  }
+}
+
+/* ── Desktop (1440px+) — wider registration card ─────────────────────────────  */
+
+@media (min-width: 1440px) {
+  .cardWrapper--registration {
+    width: 600px;
+  }
+}
+
+/* ── Dark theme adjustments ──────────────────────────────────────────────────  */
+
+[data-theme="dark"] .mobileNav {
+  border-bottom: 1px solid var(--color-divider);
+}
